@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ôn tập 35 câu</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+}
+
+.question{
+margin-bottom:20px;
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+.passage{
+background:#eef3ff;
+padding:15px;
+border-radius:8px;
+margin:20px 0;
+}
+
+.correct{color:green;font-weight:bold}
+.wrong{color:red;font-weight:bold}
+
+button{
+padding:12px 25px;
+font-size:18px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Ôn tập trắc nghiệm 35 câu</h1>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Nộp bài</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+const questions = [
+
+["Yesterday morning, I ___ an online meeting with my manager",
+["have","has","had","having"],2],
+
+["Nicolaus Copernicus ___ a famous scientist in the past",
+["is","was","were","are"],1],
+
+["If you read on a screen for a long time, your eyes ___ get tired",
+["can","must","should","are"],0],
+
+["This toy car is ___ in the toy box",
+["better than","the best","gooder","the goodest"],1],
+
+["Mount Everest is the ___ mountain in the world",
+["high","higher","highest","most high"],2],
+
+["A ___ designs modern buildings",
+["firefighter","pilot","nurse","architect"],3],
+
+["Waiters and chefs work in a ___",
+["airport","factory","restaurant","office"],2],
+
+["You can use a ___ to check time and read messages",
+["e-wallet","smartwatch","QR code","cloud storage"],1],
+
+["There is no ___ on this shirt so I don't know the price",
+["price tag","discount","trolley","cashier"],0],
+
+["I bought the coat at a ___ because it was not on sale",
+["discount","full price","shopping bag","trolley"],1],
+
+["Jake loves shopping for things ___ have lower prices",
+["who","which","where","when"],1],
+
+["That is my uncle ___ always works hard",
+["who","which","what","whose"],0],
+
+["In the past, people ___ the Earth was the centre",
+["believe","believed","believing","didn't believe"],1],
+
+["My sister's bicycle is ___ of the three",
+["older than","the oldest","the older","oldest than"],1],
+
+["If the e-book battery runs out, you ___ read",
+["can","cannot","could","must"],1],
+
+["I usually ___ my pocket money to buy school things",
+["spend","save","earn","give"],0],
+
+["Using the latest ___ devices to read books",
+["electronic","eco-friendly","disadvantages","tablet"],0],
+
+["Digital reading is more ___ because it doesn't use paper",
+["expensive","eco-friendly","tired","traditional"],1],
+
+["Thomas Edison ___ the electric light in 1879",
+["invent","invented","invents","is inventing"],1],
+
+["My dad is ___ than my mum",
+["taller","the tallest","more tall","tallest"],0],
+
+["What materials does Ben use to make his models?",
+["Metal and glass","Cardboard wood plastic","Paper and glue","Stone and clay"],1],
+
+["Why must Ben work slowly?",
+["Lazy","No tools","Models take long","Work museum"],2],
+
+["Where does Melinda work?",
+["Factory","Museum","Parties events funfairs","Forest"],2],
+
+["What was Sarah interested in as a child?",
+["Animals and cameras","Painting faces","Making models","Building towns"],0],
+
+["Which is TRUE about Sarah?",
+["Smartphone photos","Easy job","Only birds","Animals forests mountains"],3],
+
+["Great thing about digital reading?",
+["Smell paper","Many books one device","No battery","Always free"],1],
+
+["Disadvantage of screen reading?",
+["Device hot","Lose books","Eyes tired","Forget reading"],2],
+
+["If battery runs out?",
+["Buy new book","Cannot read","Read paper","Broken"],1],
+
+["Problem with print reading?",
+["Heavy books","Need battery","Hurt eyes","No pages"],0],
+
+["Why is reading important?",
+["Earn money","Learn imagine","Become scientist","Better TV"],1],
+
+["How old is Jake and where from?",
+["15 London","18 Liverpool","18 New York","20 Liverpool"],1],
+
+["Name of Jake channel?",
+["Jake Fashion","Jake Quick Shop","Teen Millionaire","Shopping Jake"],1],
+
+["What is Jake doing now?",
+["School","Buy car","Livestream present","Museum"],2],
+
+["Why people enjoy Jake?",
+["Rich","Funny excited","Free gifts","Liverpool"],1],
+
+["How does Jake make money?",
+["Sell clothes","Charge viewers","Shops pay him","Teacher"],2]
+
+];
+
+const quiz = document.getElementById("quiz");
+
+for(let i=0;i<questions.length;i++){
+
+if(i==20){
+quiz.innerHTML += `
+<div class="passage">
+<h3>Passage 1</h3>
+
+<p>
+Some people have jobs that are not very common. Let’s meet three people who do fun and different kinds of work.
+</p>
+
+<p>
+Ben is a model maker. He makes small models of towns, parks and other places. He uses cardboard, wood and plastic to make them. He works with a team to make models for museums and shows. They must work slowly and carefully because the models take a long time to finish.
+</p>
+
+<p>
+Melinda is a body painter. She usually paints animals, but she also paints stars, flowers or fun things on people’s faces and arms. She works at parties, school events and funfairs. Children love her work. She paints quickly, and her pictures are bright and full of colour.
+</p>
+
+<p>
+Sarah is a wildlife photographer. She takes beautiful pictures of animals in forests, rivers and mountains. She travels to take photos of birds, bears and other animals. Her job is difficult, but she enjoys it.
+</p>
+</div>`;
+}
+
+if(i==25){
+quiz.innerHTML += `
+<div class="passage">
+<h3>Passage 2</h3>
+
+<p>
+Today, we have two different ways to read. We can read on screens, or we can read on paper. These are called digital reading and print reading.
+</p>
+
+<p>
+Digital reading means reading on digital devices, such as computers, tablets, mobile phones or e-readers. A great thing about digital reading is that you can have many books on one device. Some people have thousands of books on their tablet!
+</p>
+
+<p>
+However, there are also some problems. If you read on a screen for a long time, your eyes can get tired or sore. Also, the device needs a battery. If the battery runs out, you cannot read until you charge it again.
+</p>
+
+<p>
+Print reading means reading a real book or magazine. You can turn the pages and even smell the paper. However, paper books can be heavy, especially if you have to carry a lot.
+</p>
+
+<p>
+In conclusion, both digital and print reading are useful. The most important thing is to read because reading helps you learn and imagine.
+</p></div>`;
+}
+
+if(i==30){
+quiz.innerHTML += `
+<div class="passage">
+<h3>Passage 3</h3>
+
+<p>
+Did you know that some teenagers around the world make millions of dollars? These young people are called 'teen millionaires'. Let's meet one of them today!
+</p>
+
+<p>
+This is Jake Stone from Liverpool. He is eighteen years old. He loves shopping, and he always tries to find things at lower prices during sales. He also has an online channel called 'Jake's Quick Shop'.
+</p>
+
+<p>
+Right now, he is live-streaming a Christmas present that he bought in the Black Friday sale. He is opening the box while talking about what is inside, how he bought it, and how he feels when he opens it.
+</p>
+
+<p>
+He always tries to be funny and excited, so people enjoy watching. At the end of each live stream, Jake usually gives a special price for the product. Viewers who are interested can buy it from him.
+</p>
+
+<p>
+He also shares a link which people can click to buy the same product online. Jake makes money because thousands of people watch his videos, and shops pay him to show their products.
+</p>
+</div>`;
+}
+
+let q = questions[i];
+
+let html = "<div class='question'>";
+html += "<p>"+(i+1)+". "+q[0]+"</p>";
+
+for(let j=0;j<q[1].length;j++){
+html += "<label><input type='radio' name='q"+i+"' value='"+j+"'> ";
+html += String.fromCharCode(65+j)+". "+q[1][j];
+html += "</label><br>";
+}
+
+html += "<p id='fb"+i+"'></p></div>";
+
+quiz.innerHTML += html;
+
+}
+
+function submitQuiz(){
+
+let score=0;
+
+for(let i=0;i<questions.length;i++){
+
+let ans=document.querySelector("input[name='q"+i+"']:checked");
+let fb=document.getElementById("fb"+i);
+
+if(ans){
+
+if(Number(ans.value)==questions[i][2]){
+score++;
+fb.innerHTML="✔ Đúng";
+fb.className="correct";
+}
+else{
+fb.innerHTML="✘ Sai — Đáp án đúng: "+String.fromCharCode(65+questions[i][2]);
+fb.className="wrong";
+}
+
+}
+
+}
+
+document.getElementById("result").innerHTML="Điểm: "+score+"/35";
+
+}
+
+</script>
+
+</body>
+</html>
